@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Distance two is included. Trees with zero or one branching vertex fail the density hypothesis, and empty graphs also fail it.",
+      "clause": "finite-dense-tree",
+      "conclusion": "For distinct vertices, the two adjacency alternatives give exactly a path of length one or two, which is the negation of the source separation condition for sparse trees.",
+      "definitions": "A branching vertex has strictly more than two neighbors. The filtered universal finset counts each neighbor exactly once. The tree predicate supplies connectedness and absence of cycles.",
+      "dependencies": "The representation uses simple graphs and finite vertex indexing from Mathlib. Relabeling the agents preserves adjacency, degrees and distances.",
+      "hypotheses": "The tree and density hypotheses both precede the quantifiers for the dynamics. Two distinct branching vertices must be adjacent or joined through an intermediate vertex.",
+      "nonvacuity": "Join two centers by an edge and attach two leaves to each center. Both centers have degree three and their distance is one, so there are admissible graphs.",
+      "quantifiers": "The universal binders range over every finite vertex count and every simple graph on the indexed vertices. Density requires an existential pair within that graph.",
+      "scope_and_credit": "Section Three on page three supplies the sparse-tree definition. Section Four on page eight explicitly asks about its complementary class of trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality across diagonal and off-diagonal entries fails the hypothesis. Equal diagonal entries and equal off-diagonal entries are each permitted.",
+      "clause": "rules-and-payoffs",
+      "conclusion": "The inequalities compare the off-diagonal maximum with the diagonal minimum. The reversal in syntactic order keeps the strict coordination condition of Equation One.",
+      "definitions": "The two Boolean strategy values represent A and B in that order. Each vertex has two real payoff rows for its own choice and two columns for the neighbor choice.",
+      "dependencies": "The Boolean rule flag is independent of the Boolean strategies. The payoff arguments follow the same own-choice-then-neighbor-choice order as the matrix.",
+      "hypotheses": "Both diagonal entries must be strictly larger than both off-diagonal entries. The real max and min encode all four strict comparisons.",
+      "nonvacuity": "Payoff one for matching strategies and zero for mismatches satisfies the strict condition. The rule assignment can include both kinds of player.",
+      "quantifiers": "Every assignment of update rules and every real payoff table is quantified. The strict comparison must hold separately for each vertex.",
+      "scope_and_credit": "The payoff restriction and the two agent rules are part of Hasheminejad and Ramazi’s Section Two model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf contributes exactly one summand to its own utility. The formal empty sum is zero, and an admissible dense tree has no isolated vertices.",
+      "clause": "accumulated-utility",
+      "conclusion": "The real sum returns the accumulated utility from all neighbor interactions, with one contribution per adjacent vertex.",
+      "definitions": "For each neighbor, the summand uses the receiving vertex’s own payoff table, its own strategy as row, and the neighbor’s strategy as column.",
+      "dependencies": "The utility function depends on the fixed graph and the individual payoff tables. Those same utilities enter both definitions of an update.",
+      "hypotheses": "The previously defined neighbor finset contains the adjacent vertices of the fixed simple graph, with self-edges excluded.",
+      "nonvacuity": "For the two adjacent branching vertices with attached leaves and unit matching payoffs, a uniform profile gives each vertex its degree as utility.",
+      "quantifiers": "Utility is evaluated for each current profile and each vertex. The sum runs over the entire neighbor set of that vertex.",
+      "scope_and_credit": "The text immediately following Equation One on page two defines utility as accumulated payoff against all neighbors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied neighbors playing the same strategy yield one maximizing strategy. Tied maximizers with different strategies yield the tie convention of the paper.",
+      "clause": "imitation",
+      "conclusion": "The update takes the unique maximizing strategy. It retains the current strategy when both strategies occur among the maximizing neighbors.",
+      "definitions": "The comparison uses each neighbor’s own utility in the unmodified state. The imitator copies the strategy shared by the maximizing neighbors when that strategy is unique.",
+      "dependencies": "The comparison uses the real utility sum and adjacency. The Boolean cases distinguish existence of an eligible neighbor for each strategy.",
+      "hypotheses": "This branch applies when the agent is assigned imitation. A vertex in a dense tree has a nonempty finite neighbor set, so current utility attains a maximum there.",
+      "nonvacuity": "An activated leaf assigned imitation has a single neighbor and simply takes that neighbor’s strategy, so the rule has an admissible instance.",
+      "quantifiers": "A maximizing strategy has some neighboring user whose current utility is at least that of every neighboring user, including users of the other strategy.",
+      "scope_and_credit": "Equation Two on page two gives imitation and the paragraph after Equation Three specifies ties between distinct strategies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The agent can already play the unique maximizing strategy, in which case the update leaves its coordinate unchanged. Equal utilities preserve either current strategy.",
+      "clause": "best-response",
+      "conclusion": "The branch picks the strategy with larger utility. If both inequalities fail, the two values are equal and the agent retains its strategy.",
+      "definitions": "For each candidate strategy, a single-coordinate replacement of the current state is evaluated using the active agent’s utility function.",
+      "dependencies": "The two candidate computations share the graph and payoff table. The coordinate replacement acts only on the focal vertex, as required by the utility comparison.",
+      "hypotheses": "This branch applies to a best responder. The payoffs of the two candidate choices are real numbers and are compared by strict order.",
+      "nonvacuity": "With unit rewards for matching, a best-responding leaf facing a neighbor that plays A strictly prefers A, for either initial choice of the leaf.",
+      "quantifiers": "Both of the two possible strategies are compared for the active agent at the same current strategies of all other agents.",
+      "scope_and_credit": "Equation Three and its immediately following text on page two give the one-coordinate comparison and retention on ties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the trajectory is the initial state. A unique maximizing strategy equal to the current one or a tie can leave the entire profile unchanged at a step.",
+      "clause": "single-activation",
+      "conclusion": "The active vertex uses its rule on the current profile and takes the result at the next time. Every other coordinate retains its current value.",
+      "definitions": "Natural number recursion starts at the supplied initial profile. The next profile updates the coordinate of the vertex selected at the current index.",
+      "dependencies": "The recurrence uses the chosen update function from the two rule branches and the standard single-coordinate update on functions.",
+      "hypotheses": "The definition accepts any sequence of vertices, which is needed when considering equilibrium. Persistence is imposed later on the trajectory required to reach equilibrium.",
+      "nonvacuity": "For any nonempty admissible tree and any profile, a sequence selecting the same vertex already defines a trajectory, as does a repeating list of all vertices.",
+      "quantifiers": "Each trajectory is parameterized by an entire natural-time activation sequence and an initial profile. At each index there is exactly one activated vertex.",
+      "scope_and_credit": "Page two specifies asynchronous updates and page three defines the activation sequence and the trajectory it drives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An occurrence exactly at the supplied lower bound is allowed. Applying the requirement at a larger bound still guarantees future occurrences.",
+      "clause": "persistence",
+      "conclusion": "The antecedent enforces the paper’s persistence requirement for the universal schedule quantifier in the dense-tree question.",
+      "definitions": "Having arbitrarily late occurrences is equivalent to occurring infinitely often in natural time. A finite set of occurrence times is bounded.",
+      "dependencies": "The property depends only on the activation sequence and its natural time domain, independently of payoffs and initial strategies.",
+      "hypotheses": "Persistence restricts each schedule used in the reachability conclusion. The time lower bound can be zero and every vertex is covered.",
+      "nonvacuity": "Cycling through any labeling of the finitely many vertices gives a persistent sequence. Dense trees have at least two distinct vertices.",
+      "quantifiers": "For every vertex and every natural time lower bound there must be an occurrence of that vertex at an index at least that lower bound.",
+      "scope_and_credit": "Section Two on page three defines persistence. Section Four asks about dense trees in the context of that standing requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is automatic. A move after one activation under even a constant sequence violates the predicate, as the universal quantifier requires.",
+      "clause": "equilibrium",
+      "conclusion": "An equilibrium is invariant under all activation sequences, exactly as defined on page three of the paper.",
+      "definitions": "The trajectory is restarted at the proposed state. Equality of profiles means that every vertex retains its strategy at every time.",
+      "dependencies": "The predicate uses the asynchronous trajectory defined from the fixed network and the same rule assignments and payoff matrices.",
+      "hypotheses": "The graph, rule assignment and payoffs remain fixed inside the predicate. There is no persistence condition on the sequences used to define equilibrium.",
+      "nonvacuity": "With a uniform strategy profile on the dense tree, imitators see that same strategy and best responders strictly prefer matching their neighbors.",
+      "quantifiers": "For a proposed equilibrium state the predicate quantifies over every activation sequence and every natural time from that state.",
+      "scope_and_credit": "Section Two on page three supplies the equilibrium definition with unrestricted activation sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arrival at time zero is allowed. A trajectory that stays in motion forever or only repeats states that fail the equilibrium predicate cannot meet the conclusion.",
+      "clause": "eventual-equilibration",
+      "conclusion": "The target states the affirmative universal finite-arrival claim asked about in the paper. A refutation would require an admissible dense tree with a persistent trajectory that never reaches equilibrium.",
+      "definitions": "The state reached at that natural time must satisfy the equilibrium predicate, which tests every schedule starting at the reached state.",
+      "dependencies": "The target connects the time-indexed trajectory to the global equilibrium predicate. The existential witness time may depend on the whole admissible input.",
+      "hypotheses": "The tree and density premises and the strict payoff condition remain in force. The chosen trajectory is required to be persistent.",
+      "nonvacuity": "The six-vertex tree with adjacent degree-three centers, matching payoffs and a repeating schedule is in the quantified domain, and it allows arbitrary initial profiles.",
+      "quantifiers": "After the universal graph, rule and payoff choices, the target quantifies over every initial profile and every schedule satisfying persistence. The arrival time is existential within those choices.",
+      "scope_and_credit": "Hasheminejad and Ramazi’s Section Four poses the dense-tree clause. Their sparse-tree theorem and the separate general-graph counterexample have different graph scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b85d4dc0bfa2f4f1989ccc3d2b4470df643c6cbd3e1e814ae5804679a06b9ab",
+  "repository": "lean4human/L4H-20261211-204723-2BDA-HasheminejadRamaziDenseTreeEquilibration",
+  "reviewer_operation": "site-review-pplMMh1LlwQ9kZY-d0oeqwUe7asnYEgLG_p_NUxmuVM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete dense-tree clause of the first paragraph of Section Four is read together with the standing persistence assumption on page three and the definitions and payoff rules on pages two and three. The anchors cover finite trees and density, rule and payoff choices, both forms of update and the tie convention, the initial profile and asynchronous trajectory, persistence, equilibrium under every schedule, and the final universal claim of arrival at a natural time. The authors explicitly pose the dense-tree case alongside general graphs, while Theorem Three dot One gives the positive result for sparse trees.",
+  "source_digest": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384",
+  "target_id": "proposition"
+}

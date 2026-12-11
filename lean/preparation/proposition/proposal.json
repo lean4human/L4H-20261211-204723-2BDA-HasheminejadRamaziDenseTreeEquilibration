@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite undirected simple tree with vertex set $V$. A vertex is branching if it has more than two neighbors. The tree is dense if it has two distinct branching vertices whose distance in $G$ is at most two edges.",
+      "id": "finite-dense-tree",
+      "lean_fragment": "    ∀ (n : ℕ) (graph : SimpleGraph (Fin n)),\n      let neighbors : Fin n → Finset (Fin n) :=\n        fun i => Finset.univ.filter (graph.Adj i)\n      let dense : Prop :=\n        ∃ i j : Fin n,\n          i ≠ j ∧ 2 < (neighbors i).card ∧ 2 < (neighbors j).card ∧\n            (graph.Adj i j ∨ ∃ k, graph.Adj i k ∧ graph.Adj k j)\n      graph.IsTree →\n      dense →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each vertex $i\\in V$ has strategies $A$ and $B$, uses either imitation or best response, and has a real payoff matrix\n$$\n\\pi_i=\\begin{pmatrix}R_i&S_i\\\\T_i&P_i\\end{pmatrix},\n\\qquad \\min\\{R_i,P_i\\}>\\max\\{T_i,S_i\\}.\n$$",
+      "id": "rules-and-payoffs",
+      "lean_fragment": "      ∀ (imitator : Fin n → Bool) (pay : Fin n → Bool → Bool → ℝ),\n        (∀ i, max (pay i true false) (pay i false true) <\n          min (pay i false false) (pay i true true)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows and columns are ordered $A,B$. The row gives the strategy of $i$ and the column gives the strategy of its neighbor. At a state $x=(x_i)_{i\\in V}$, vertex $i$ has utility\n$$\nu_i(x)=\\sum_{j\\in N_i}(\\pi_i)_{x_i,x_j},\n$$\nwhere $N_i$ is its set of neighbors.",
+      "id": "accumulated-utility",
+      "lean_fragment": "        let utility : (Fin n → Bool) → Fin n → ℝ :=\n          fun x i => (neighbors i).sum (fun j => pay i (x i) (x j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An imitator's maximizing strategies are those used by neighbors $j\\in N_i$ with maximum current utility $u_j(x)$.",
+      "id": "imitation",
+      "lean_fragment": "        let hasMaximizer : (Fin n → Bool) → Fin n → Bool → Prop :=\n          fun x i s => ∃ j, graph.Adj i j ∧ x j = s ∧\n            ∀ k, graph.Adj i k → utility x k ≤ utility x j\n        let update : (Fin n → Bool) → Fin n → Bool :=\n          fun x i =>\n            if imitator i then\n              if hasMaximizer x i false then\n                if hasMaximizer x i true then x i else false\n              else if hasMaximizer x i true then true else x i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A best-responder's maximizing strategies are the $s\\in\\{A,B\\}$ that maximize $u_i(x^{i\\leftarrow s})$, where $x^{i\\leftarrow s}$ is obtained by setting coordinate $i$ of $x$ to $s$.",
+      "id": "best-response",
+      "lean_fragment": "            else\n              if utility (Function.update x i false) i <\n                  utility (Function.update x i true) i then true\n              else if utility (Function.update x i true) i <\n                  utility (Function.update x i false) i then false\n              else x i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each time $t\\in\\mathbb N$, the sequence $a=(a_t)_{t\\in\\mathbb N}$ activates a single vertex $i=a_t$. An imitator's maximizing strategies are those used by neighbors $j\\in N_i$ with maximum current utility $u_j(x)$. A best-responder's maximizing strategies are the $s\\in\\{A,B\\}$ that maximize $u_i(x^{i\\leftarrow s})$, where $x^{i\\leftarrow s}$ is obtained by setting coordinate $i$ of $x$ to $s$. If exactly one strategy maximizes, vertex $i$ adopts it at time $t+1$. If both maximize, it keeps its current strategy. Every other vertex keeps its current strategy.",
+      "id": "single-activation",
+      "lean_fragment": "        let trajectory : (Fin n → Bool) → (ℕ → Fin n) → ℕ → (Fin n → Bool) :=\n          fun x a t => Nat.rec (motive := fun _ => Fin n → Bool) x\n            (fun s state => Function.update state (a s) (update state (a s))) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The activation sequence is persistent if every vertex appears infinitely often.",
+      "id": "persistence",
+      "lean_fragment": "        ∀ (x : Fin n → Bool) (a : ℕ → Fin n),\n          (∀ i s, ∃ u ≥ s, a u = i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state $x^*$ is an equilibrium if, starting at $x^*$, the state remains $x^*$ at every time under every activation sequence.",
+      "id": "equilibrium",
+      "lean_fragment": "        let equilibrium : (Fin n → Bool) → Prop :=\n          fun x => ∀ (a : ℕ → Fin n) (t : ℕ), trajectory x a t = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite dense tree, every assignment of imitation and best-response rules and of payoff matrices satisfying the coordination inequality below, every initial state, and every persistent activation sequence, do the dynamics reach an equilibrium state at some finite time $t\\ge 0$?",
+      "id": "eventual-equilibration",
+      "lean_fragment": "        ∀ (x : Fin n → Bool) (a : ℕ → Fin n),\n          (∀ i s, ∃ u ≥ s, a u = i) →\n          ∃ t, equilibrium (trajectory x a t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cacd2890df4f4b367c81cddcad64451d70e8377e",
+  "reading": {
+    "en": {
+      "contribution": "The statement specifies the dense-tree question with individual real payoffs and a choice of update rule for each vertex. It asks whether every initial state and persistent schedule reach a state that is unchanged under every subsequent activation sequence.",
+      "credit": "Nazanin Hasheminejad and Pouria Ramazi proved the sparse-tree result and posed the dense-tree question in the conclusion of their paper Equilibration of Coordinating Imitation and Best-Response Dynamics. The conclusion also explicitly asks about general graphs.",
+      "motivation": "Hasheminejad and Ramazi established equilibration on sparse trees for every persistent activation sequence. Dense trees contain nearby branching vertices and are the remaining tree case when asking for the same guarantee on every finite tree.",
+      "statement": "For every finite dense tree, every assignment of imitation and best-response rules and of payoff matrices satisfying the coordination inequality below, every initial state, and every persistent activation sequence, do the dynamics reach an equilibrium state at some finite time $t\\ge 0$?",
+      "title": "Do coordinating imitation and best response always equilibrate on dense trees?"
+    },
+    "zh": {
+      "contribution": "本题给出稠密树子问的完整条件，包括每个顶点各自的实数收益与更新规则，并询问任意初态和持久激活序列是否都能在有限时间内到达对所有后续激活序列都保持不变的均衡。",
+      "credit": "Nazanin Hasheminejad 和 Pouria Ramazi 在《协调型模仿与最优反应动力系统的均衡化》中证明了稀疏树的均衡结论，并在结语中明确提出稠密树子问及一般图子问。",
+      "motivation": "Hasheminejad 和 Ramazi 已证明稀疏树在任意持久激活序列下都会达到均衡。稠密树上的分支顶点可以彼此接近，这一子问决定同样的均衡保证能否覆盖所有有限树。",
+      "statement": "对每一棵有限稠密树、对各顶点的模仿或最优反应规则及满足下述协调不等式的收益矩阵的任意分配，以及对任意初始状态和任意持久激活序列，该动力系统是否都会在某个有限时刻 $t\\ge 0$ 达到均衡状态？",
+      "title": "稠密树上的协调型模仿与最优反应动力系统总能达到均衡吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204723-2BDA-HasheminejadRamaziDenseTreeEquilibration",
+  "review_scope": {
+    "boundary_cases": "The distance bound includes two edges. Ties preserve the current strategy, and initial equilibria qualify at time zero. The density premise rules out isolated vertices and trees with fewer than two branching vertices.",
+    "correspondence": {
+      "conclusion": "Under those assumptions, every initial profile and persistent activation schedule must reach an invariant equilibrium profile at some natural time.",
+      "correspondence": "Individual utilities, both update rules, and ties agree with Section Two and Equations One through Three. Natural recursion and function updates specify the same asynchronous sequence of configurations.",
+      "definitions": "The source defines branching by more than two neighbors and sparse trees by distance greater than two for every pair of distinct branching vertices. The Lean density predicate expresses the complementary distance condition.",
+      "hypotheses": "The graph is a finite undirected simple tree. Rules and real payoffs are chosen at each vertex, the payoff comparison is strict, and every vertex occurs infinitely often in the activation schedule.",
+      "reviewer": "site-review-pplMMh1LlwQ9kZY-d0oeqwUe7asnYEgLG_p_NUxmuVM",
+      "scope": "This review covers the original dense-tree subquestion of Hasheminejad and Ramazi. The question about potential functions and the general-graph equilibration subquestion have their own scopes.",
+      "source_statement": "The first paragraph of Section Four on page eight asks whether dense trees or general graphs equilibrate under every activation sequence. The last paragraph of Section Two explicitly fixes persistent activation sequences."
+    },
+    "dependencies": "The target uses Mathlib graph, finset, order and function-update definitions. All dynamics are defined within the target, and the source match uses the model and question in the fixed paper.",
+    "domains": "The vertices are indexed by a finite set. The graph is simple, strategies and rule choices each have two values, payoffs are real, and time is a natural number starting at zero.",
+    "nonvacuity": "A pair of joined centers with two leaves apiece is a dense tree. Unit matching payoffs and zero mismatching payoffs meet strict coordination, and repeating the list of vertices is persistent.",
+    "preparer": "site-publication-cacd2890df4f4b367c81cddcad64451d70e8377e",
+    "reviewer": "site-review-pplMMh1LlwQ9kZY-d0oeqwUe7asnYEgLG_p_NUxmuVM",
+    "source_sha256": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384",
+    "target_digest": "9c5fead485418411d8dc6ac36d2f25b39c98b2fa0d2b228a8544d317095691ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nazanin Hasheminejad",
+      "Pouria Ramazi"
+    ],
+    "locator": "First paragraph of Section Four on page eight of arXiv version three. The definition of sparse trees precedes Theorem Three dot One in Section Three on page three. The model is in Section Two on pages two and three, including Equations One through Three.",
+    "path": "README.md",
+    "prior_credit": "Nazanin Hasheminejad and Pouria Ramazi proved equilibration for sparse trees under every persistent activation sequence and posed the dense-tree question in their conclusion.",
+    "revision": "cacd2890df4f4b367c81cddcad64451d70e8377e",
+    "sha256": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384"
+  },
+  "source_digest": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384",
+  "sources": {
+    "README.md": {
+      "sha256": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (graph : SimpleGraph (Fin n)),\n      let neighbors : Fin n → Finset (Fin n) :=\n        fun i => Finset.univ.filter (graph.Adj i)\n      let dense : Prop :=\n        ∃ i j : Fin n,\n          i ≠ j ∧ 2 < (neighbors i).card ∧ 2 < (neighbors j).card ∧\n            (graph.Adj i j ∨ ∃ k, graph.Adj i k ∧ graph.Adj k j)\n      graph.IsTree →\n      dense →\n      ∀ (imitator : Fin n → Bool) (pay : Fin n → Bool → Bool → ℝ),\n        (∀ i, max (pay i true false) (pay i false true) <\n          min (pay i false false) (pay i true true)) →\n        let utility : (Fin n → Bool) → Fin n → ℝ :=\n          fun x i => (neighbors i).sum (fun j => pay i (x i) (x j))\n        let hasMaximizer : (Fin n → Bool) → Fin n → Bool → Prop :=\n          fun x i s => ∃ j, graph.Adj i j ∧ x j = s ∧\n            ∀ k, graph.Adj i k → utility x k ≤ utility x j\n        let update : (Fin n → Bool) → Fin n → Bool :=\n          fun x i =>\n            if imitator i then\n              if hasMaximizer x i false then\n                if hasMaximizer x i true then x i else false\n              else if hasMaximizer x i true then true else x i\n            else\n              if utility (Function.update x i false) i <\n                  utility (Function.update x i true) i then true\n              else if utility (Function.update x i true) i <\n                  utility (Function.update x i false) i then false\n              else x i\n        let trajectory : (Fin n → Bool) → (ℕ → Fin n) → ℕ → (Fin n → Bool) :=\n          fun x a t => Nat.rec (motive := fun _ => Fin n → Bool) x\n            (fun s state => Function.update state (a s) (update state (a s))) t\n        let equilibrium : (Fin n → Bool) → Prop :=\n          fun x => ∀ (a : ℕ → Fin n) (t : ℕ), trajectory x a t = x\n        ∀ (x : Fin n → Bool) (a : ℕ → Fin n),\n          (∀ i s, ∃ u ≥ s, a u = i) →\n          ∃ t, equilibrium (trajectory x a t)\n",
+    "state": "preparing",
+    "target_digest": "9c5fead485418411d8dc6ac36d2f25b39c98b2fa0d2b228a8544d317095691ee"
+  },
+  "target_id": "proposition"
+}
