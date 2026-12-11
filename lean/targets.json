@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204723-2BDA-HasheminejadRamaziDenseTreeEquilibration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite dense tree, every assignment of imitation and best-response rules and of payoff matrices satisfying the coordination inequality below, every initial state, and every persistent activation sequence, do the dynamics reach an equilibrium state at some finite time $t\\ge 0$?",
+          "title": "Do coordinating imitation and best response always equilibrate on dense trees?",
+          "value": "The question asks whether the universal equilibration result for sparse trees extends to all finite trees in the same coordination model. A counterexample on a dense tree would identify a tree network and a persistent activation sequence along which equilibration fails."
+        },
+        "zh": {
+          "statement": "对每一棵有限稠密树、对各顶点的模仿或最优反应规则及满足下述协调不等式的收益矩阵的任意分配，以及对任意初始状态和任意持久激活序列，该动力系统是否都会在某个有限时刻 $t\\ge 0$ 达到均衡状态？",
+          "title": "稠密树上的协调型模仿与最优反应动力系统总能达到均衡吗？",
+          "value": "此问检验同一协调模型下的稀疏树均衡结论能否推广到所有有限树。稠密树上的反例将给出一个树形网络及一个使系统始终无法达到均衡的持久激活序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nazanin Hasheminejad",
+          "Pouria Ramazi"
+        ],
+        "locator": "First paragraph of Section Four on page eight of arXiv version three. The definition of sparse trees precedes Theorem Three dot One in Section Three on page three. The model is in Section Two on pages two and three, including Equations One through Three.",
+        "path": "README.md",
+        "prior_credit": "Nazanin Hasheminejad and Pouria Ramazi proved equilibration for sparse trees under every persistent activation sequence and posed the dense-tree question in their conclusion.",
+        "revision": "cacd2890df4f4b367c81cddcad64451d70e8377e",
+        "sha256": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384"
+      },
+      "state": "preparing",
+      "target_digest": "9c5fead485418411d8dc6ac36d2f25b39c98b2fa0d2b228a8544d317095691ee"
+    }
+  }
 }
