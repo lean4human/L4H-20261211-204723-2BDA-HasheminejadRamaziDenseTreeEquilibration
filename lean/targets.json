@@ -24,6 +24,30 @@
           "value": "此问检验同一协调模型下的稀疏树均衡结论能否推广到所有有限树。稠密树上的反例将给出一个树形网络及一个使系统始终无法达到均衡的持久激活序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The distance bound includes two edges. Ties preserve the current strategy, and initial equilibria qualify at time zero. The density premise rules out isolated vertices and trees with fewer than two branching vertices.",
+        "correspondence": {
+          "conclusion": "Under those assumptions, every initial profile and persistent activation schedule must reach an invariant equilibrium profile at some natural time.",
+          "correspondence": "Individual utilities, both update rules, and ties agree with Section Two and Equations One through Three. Natural recursion and function updates specify the same asynchronous sequence of configurations.",
+          "definitions": "The source defines branching by more than two neighbors and sparse trees by distance greater than two for every pair of distinct branching vertices. The Lean density predicate expresses the complementary distance condition.",
+          "hypotheses": "The graph is a finite undirected simple tree. Rules and real payoffs are chosen at each vertex, the payoff comparison is strict, and every vertex occurs infinitely often in the activation schedule.",
+          "reviewer": "site-review-pplMMh1LlwQ9kZY-d0oeqwUe7asnYEgLG_p_NUxmuVM",
+          "scope": "This review covers the original dense-tree subquestion of Hasheminejad and Ramazi. The question about potential functions and the general-graph equilibration subquestion have their own scopes.",
+          "source_statement": "The first paragraph of Section Four on page eight asks whether dense trees or general graphs equilibrate under every activation sequence. The last paragraph of Section Two explicitly fixes persistent activation sequences."
+        },
+        "dependencies": "The target uses Mathlib graph, finset, order and function-update definitions. All dynamics are defined within the target, and the source match uses the model and question in the fixed paper.",
+        "domains": "The vertices are indexed by a finite set. The graph is simple, strategies and rule choices each have two values, payoffs are real, and time is a natural number starting at zero.",
+        "evidence": {
+          "audit_sha256": "56c8b5045601a4ae5a8224f02773a8da79c97715a673c3f07b0eaa47e1406b3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b85d4dc0bfa2f4f1989ccc3d2b4470df643c6cbd3e1e814ae5804679a06b9ab"
+        },
+        "nonvacuity": "A pair of joined centers with two leaves apiece is a dense tree. Unit matching payoffs and zero mismatching payoffs meet strict coordination, and repeating the list of vertices is persistent.",
+        "preparer": "site-publication-cacd2890df4f4b367c81cddcad64451d70e8377e",
+        "reviewer": "site-review-pplMMh1LlwQ9kZY-d0oeqwUe7asnYEgLG_p_NUxmuVM",
+        "source_sha256": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384",
+        "target_digest": "9c5fead485418411d8dc6ac36d2f25b39c98b2fa0d2b228a8544d317095691ee"
+      },
       "source": {
         "authors": [
           "Nazanin Hasheminejad",
@@ -35,7 +59,7 @@
         "revision": "cacd2890df4f4b367c81cddcad64451d70e8377e",
         "sha256": "b7eac990ae9aa0ae2358ddc93b8acb862ed20b1af55dcb7ac757c79e0d3c8384"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c5fead485418411d8dc6ac36d2f25b39c98b2fa0d2b228a8544d317095691ee"
     }
   }
